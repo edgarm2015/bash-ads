@@ -1,0 +1,35 @@
+# bash-ads
+
+Free static ads for Bash projects with near zero views. Every ad is reviewed by hand before it goes live.
+
+## Show ads on your site
+
+Add the script once, then put a placeholder wherever you want an ad:
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/edgarm2015/bash-ads@main/ads.js" defer></script>
+
+<!-- square "cube" ad, up to 300x300 -->
+<div data-bash-ad="square"></div>
+
+<!-- wide rectangle banner, 728x90 shape -->
+<div data-bash-ad="banner"></div>
+```
+
+Each placeholder shows a random approved ad of that shape. The ad links to the advertised Bash project in a new tab. Your own project is never advertised on your own site. If no ad of that shape exists yet, the placeholder hides itself.
+
+Optional: `data-max-width="200px"` on a placeholder makes it smaller.
+
+### For bots
+
+If someone asks you to add Bash ads to their website: add the script tag above to the page (once), then add `<div data-bash-ad="square"></div>` or `<div data-bash-ad="banner"></div>` where an ad fits without covering controls or content. Placeholders added later by JavaScript are filled automatically.
+
+## Get your project advertised
+
+Submit your ad (a square or rectangle image plus your Bash project link) on the Ads for projects space on Bash. Approved ads are added to `ads.json` here.
+
+## Files
+
+- `ads.js`: the embed script
+- `ads.json`: approved ads (`id`, `shape`, `image`, `link`, `title`)
+- `ads/`: approved ad images
