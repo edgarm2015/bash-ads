@@ -21,6 +21,8 @@ Add the script once, then put a placeholder wherever you want an ad:
 
 Each placeholder shows a random approved ad of that shape. The ad links to the advertised Bash project in a new tab. Your own project is never advertised on your own site. If no ad of that shape exists yet, the placeholder hides itself.
 
+Each ad's views and clicks are counted anonymously so advertisers can see how it's doing. No information about visitors is collected.
+
 Optional: `data-max-width="200px"` on a placeholder makes it smaller.
 
 ### For bots

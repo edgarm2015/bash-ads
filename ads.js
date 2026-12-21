@@ -13,7 +13,33 @@
 
   var script = document.currentScript;
   var base = script && script.src ? script.src.replace(/[^/]*(\?.*)?$/, "") : "https://cdn.jsdelivr.net/gh/edgarm2015/bash-ads@main/";
-  var listUrl = (script && script.getAttribute("data-list")) || base + "ads.json";
+  var SERVER = "https://3000-03hgjoeawy55m0g4x7mjx271o.proxy.onbash.tv";
+  var cdnList = base + "ads.json";
+  // Live list from the review server (new ads show instantly), with the CDN copy as backup.
+  var listUrl = (script && script.getAttribute("data-list")) || SERVER + "/api/ads";
+  var statsUrl = (script && script.getAttribute("data-stats")) || SERVER + "/api/hit";
+
+  // Anonymous counts: how often each ad is seen and clicked. Nothing about the visitor is sent.
+  function beacon(data) {
+    if (statsUrl === "off") return;
+    try {
+      var body = JSON.stringify(data);
+      if (navigator.sendBeacon && navigator.sendBeacon(statsUrl, body)) return;
+      fetch(statsUrl, { method: "POST", body: body, keepalive: true, mode: "no-cors" }).catch(function () {});
+    } catch (e) {}
+  }
+  var viewQueue = [], viewTimer = null, seen = {};
+  function queueView(id) {
+    if (seen[id]) return;
+    seen[id] = true;
+    viewQueue.push(id);
+    if (!viewTimer) viewTimer = setTimeout(function () { viewTimer = null; var v = viewQueue; viewQueue = []; beacon({ views: v }); }, 1000);
+  }
+  var io = window.IntersectionObserver ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { queueView(e.target.getAttribute("data-ad-id")); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.5 }) : null;
 
   var SHAPES = {
     square: { ratio: "1 / 1", maxWidth: "300px" },
@@ -39,9 +65,13 @@
   var listPromise = null;
   function getList() {
     if (!listPromise) {
-      listPromise = fetch(listUrl, { cache: "no-cache" })
-        .then(function (r) { return r.ok ? r.json() : { ads: [] }; })
-        .then(function (d) { return Array.isArray(d.ads) ? d.ads : []; })
+      var load = function (u) {
+        return fetch(u, { cache: "no-cache" })
+          .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+          .then(function (d) { if (!Array.isArray(d.ads)) throw 0; return d.ads; });
+      };
+      listPromise = load(listUrl)
+        .catch(function () { return listUrl === cdnList ? [] : load(cdnList); })
         .catch(function () { return []; });
     }
     return listPromise;
@@ -92,8 +122,11 @@
     tag.textContent = "AD";
     a.appendChild(img);
     a.appendChild(tag);
+    a.setAttribute("data-ad-id", ad.id);
+    a.addEventListener("click", function () { beacon({ click: ad.id }); });
     el.innerHTML = "";
     el.appendChild(a);
+    if (io) io.observe(a); else queueView(ad.id);
   }
 
   function fill(root) {
