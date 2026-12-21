@@ -4,6 +4,7 @@
  *   <script src="https://cdn.jsdelivr.net/gh/edgarm2015/bash-ads@main/ads.js" defer></script>
  *   <div data-bash-ad="square"></div>   (1:1 cube ad)
  *   <div data-bash-ad="banner"></div>   (wide rectangle ad, 728x90 shape)
+ *   <div data-bash-ad="tower"></div>    (tall rectangle ad, 160x600 shape)
  */
 (function () {
   "use strict";
@@ -16,7 +17,8 @@
 
   var SHAPES = {
     square: { ratio: "1 / 1", maxWidth: "300px" },
-    banner: { ratio: "728 / 90", maxWidth: "728px" }
+    banner: { ratio: "728 / 90", maxWidth: "728px" },
+    tower: { ratio: "160 / 600", maxWidth: "160px" }
   };
 
   var css =

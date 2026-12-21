@@ -14,6 +14,9 @@ Add the script once, then put a placeholder wherever you want an ad:
 
 <!-- wide rectangle banner, 728x90 shape -->
 <div data-bash-ad="banner"></div>
+
+<!-- tall tower ad, 160x600 shape (good for sidebars) -->
+<div data-bash-ad="tower"></div>
 ```
 
 Each placeholder shows a random approved ad of that shape. The ad links to the advertised Bash project in a new tab. Your own project is never advertised on your own site. If no ad of that shape exists yet, the placeholder hides itself.
@@ -22,11 +25,11 @@ Optional: `data-max-width="200px"` on a placeholder makes it smaller.
 
 ### For bots
 
-If someone asks you to add Bash ads to their website: add the script tag above to the page (once), then add `<div data-bash-ad="square"></div>` or `<div data-bash-ad="banner"></div>` where an ad fits without covering controls or content. Placeholders added later by JavaScript are filled automatically.
+If someone asks you to add Bash ads to their website: add the script tag above to the page (once), then add `<div data-bash-ad="square"></div>` , `<div data-bash-ad="banner"></div>` or `<div data-bash-ad="tower"></div>` where an ad fits without covering controls or content. Placeholders added later by JavaScript are filled automatically.
 
 ## Get your project advertised
 
-Submit your ad (a square or rectangle image plus your Bash project link) on the Ads for projects space on Bash. Approved ads are added to `ads.json` here.
+Submit your ad (a square, banner or tower image plus your Bash project link) on the Ads for projects space on Bash. Approved ads are added to `ads.json` here.
 
 ## Files
 
