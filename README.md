@@ -1,6 +1,6 @@
 # bash-ads
 
-Free static ads for Bash projects with near zero views. Every ad is reviewed by hand before it goes live.
+Free picture, animated and video ads for Bash projects with near zero views. Every ad is reviewed by hand before it goes live.
 
 ## Show ads on your site
 
@@ -25,16 +25,18 @@ Each ad's views and clicks are counted anonymously so advertisers can see how it
 
 Optional: `data-max-width="200px"` on a placeholder makes it smaller.
 
+Some ads move. They play silently, only while on screen, and stay still for visitors who turned animations off. Video ads have a button to turn sound on. To show still pictures only, add `data-still` to the script tag, or to a single placeholder.
+
 ### For bots
 
 If someone asks you to add Bash ads to their website: add the script tag above to the page (once), then add `<div data-bash-ad="square"></div>` , `<div data-bash-ad="banner"></div>` or `<div data-bash-ad="tower"></div>` where an ad fits without covering controls or content. Placeholders added later by JavaScript are filled automatically.
 
 ## Get your project advertised
 
-Submit your ad (a square, banner or tower image plus your Bash project link) on the Ads for projects space on Bash. Approved ads are added to `ads.json` here.
+Submit your ad (a square, banner or tower picture, animation up to 6 seconds, or video up to 30 seconds, plus your Bash project link) on the Ads for projects space on Bash. Approved ads are added to `ads.json` here.
 
 ## Files
 
 - `ads.js`: the embed script
-- `ads.json`: approved ads (`id`, `shape`, `image`, `link`, `title`)
-- `ads/`: approved ad images
+- `ads.json`: approved ads (`id`, `shape`, `image`, `link`, `title`, and for moving ads `kind`, `video`, `sound`)
+- `ads/`: approved ad images and videos
