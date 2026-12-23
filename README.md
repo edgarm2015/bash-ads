@@ -44,11 +44,11 @@ For games, like the ads in mobile games. This is a separate script:
 await window.BashVideoAds?.show();
 
 // Watch to earn, when the player chose it.
-const r = await window.BashVideoAds?.show({ reward: true });
+const r = await window.BashVideoAds?.show({ reward: "an extra life" });
 if (r?.completed) giveReward();
 ```
 
-`show()` always resolves with `{ shown, completed, clicked }`, even when there is no ad, so the game never gets stuck. Break ads can be closed after 5 seconds and play at most once every 2 minutes. Reward ads can be closed at any time, but `completed` is only true after the whole video. Call it from a tap or at a break, never in the middle of play.
+`show()` always resolves with `{ shown, completed, clicked }`, even when there is no ad, so the game never gets stuck. Break ads can be closed after 5 seconds and play at most once every 2 minutes. Reward ads can be closed at any time, but closing early first asks "If you leave now, you won't get an extra life.", using the text you pass as `reward` (`reward: true` says "your reward"), and `completed` is only true after the whole video. Call it from a tap or at a break, never in the middle of play.
 
 ## Get your project advertised
 
