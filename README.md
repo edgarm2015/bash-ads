@@ -31,6 +31,25 @@ Some ads move. They play silently, only while on screen, and stay still for visi
 
 If someone asks you to add Bash ads to their website: add the script tag above to the page (once), then add `<div data-bash-ad="square"></div>` , `<div data-bash-ad="banner"></div>` or `<div data-bash-ad="tower"></div>` where an ad fits without covering controls or content. Placeholders added later by JavaScript are filled automatically.
 
+## Full-screen video ads
+
+For games, like the ads in mobile games. This is a separate script:
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/edgarm2015/bash-ads@main/video-ads.js" defer></script>
+```
+
+```js
+// At a natural break, such as between levels. Pause the game first.
+await window.BashVideoAds?.show();
+
+// Watch to earn, when the player chose it.
+const r = await window.BashVideoAds?.show({ reward: true });
+if (r?.completed) giveReward();
+```
+
+`show()` always resolves with `{ shown, completed, clicked }`, even when there is no ad, so the game never gets stuck. Break ads can be closed after 5 seconds and play at most once every 2 minutes. Reward ads can be closed at any time, but `completed` is only true after the whole video. Call it from a tap or at a break, never in the middle of play.
+
 ## Get your project advertised
 
 Submit your ad (a square, banner or tower picture, animation up to 6 seconds, or video up to 30 seconds, plus your Bash project link) on the Ads for projects space on Bash. Approved ads are added to `ads.json` here.
@@ -38,5 +57,6 @@ Submit your ad (a square, banner or tower picture, animation up to 6 seconds, or
 ## Files
 
 - `ads.js`: the embed script
+- `video-ads.js`: the full-screen video ad script
 - `ads.json`: approved ads (`id`, `shape`, `image`, `link`, `title`, and for moving ads `kind`, `video`, `sound`)
 - `ads/`: approved ad images and videos
