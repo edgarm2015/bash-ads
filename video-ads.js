@@ -98,11 +98,15 @@
       }
       function stay() { ask.hidden = true; play(); }
       function sound(on) { v.muted = !on; snd.innerHTML = on ? ON : OFF; snd.setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on"); }
-      sound(false);
+      sound(!!(reward && ad.sound)); // the player just tapped to watch, so sound is expected
       v.poster = base + ad.image;
       v.src = SERVER + "/ad-video/" + ad.id + ".mp4";
 
-      function play() { var p = v.play(); if (p && p.catch) p.catch(function (e) { if (!done && e && e.name === "NotAllowedError") big.hidden = false; }); }
+      function play() { var p = v.play(); if (p && p.catch) p.catch(function (e) { 
+        if (done || !e || e.name !== "NotAllowedError") return;
+        if (!v.muted) { sound(false); play(); } // sound blocked: play silently instead
+        else big.hidden = false;
+      }); }
       function finish() {
         if (done) return;
         done = true;
