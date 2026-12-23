@@ -26,6 +26,18 @@
       "title": "The infinity of Isaac",
       "by": "hsrelo",
       "added": "2026-12-21"
+    },
+    {
+      "id": "b21a9e9dd54f9757",
+      "shape": "fullscreen",
+      "image": "ads/b21a9e9dd54f9757.webp",
+      "kind": "video",
+      "video": "ads/b21a9e9dd54f9757.mp4",
+      "sound": true,
+      "link": "https://bash.tv/hsrelo/try-2-die",
+      "title": "try 2 die",
+      "by": "hsrelo",
+      "added": "2026-12-23"
     }
   ]
 }
